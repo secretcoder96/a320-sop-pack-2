@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="A320 SOP Pack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>A320 SOP Study Pack</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --panel-2: #182236;
+  --panel-3: #0f1728;
+  --text: #e8eefc;
+  --muted: #9fb0d0;
+  --accent: #67a6ff;
+  --border: #2a3550;
+  --good: #8ee3a4;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+  --topbar-h: 0px;
+}
+body.light {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --panel-2: #f1f5fb;
+  --panel-3: #e8eef8;
+  --text: #11203d;
+  --muted: #5b6b87;
+  --accent: #245dce;
+  --border: #d6dfef;
+  --good: #1f8d46;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height:1.5;
+}
+header {
+  position: relative;
+  background: var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.wrap { max-width: 1220px; margin: 0 auto; padding: 16px; }
+.topbar { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; min-height:72px; }
+h1 { font-size: clamp(1.35rem, 2vw, 2.15rem); margin:0; }
+.sub { color:var(--muted); font-size:.95rem; max-width:880px; }
+.controls { display:flex; gap:10px; flex-wrap:wrap; }
+button, .tabbtn {
+  background: var(--panel-2); color: var(--text); border:1px solid var(--border); border-radius: 14px;
+  padding: 10px 14px; cursor:pointer; box-shadow: var(--shadow);
+}
+button:hover, .tabbtn:hover { transform: translateY(-1px); }
+main.wrap { padding-top: 18px; padding-bottom: 40px; }
+.grid { display:grid; grid-template-columns: 300px 1fr; gap:18px; align-items:start; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { order:2; position: static !important; }
+  .controls { width:100%; }
+  .search { width:100% !important; }
+}
+nav {
+  background: var(--panel); border:1px solid var(--border); border-radius: 22px; padding:12px; box-shadow: var(--shadow);
+  position: sticky; top: 10px; height: fit-content;
+}
+.tablist { display:grid; gap:8px; }
+.tabbtn {
+  text-align:left; width:100%; box-shadow:none; border-radius:16px; padding:12px;
+}
+.tabbtn.active { outline: 2px solid var(--accent); }
+.content {
+  background: var(--panel); border:1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); overflow:hidden;
+}
+.sectionhead {
+  position: sticky; top: 0; z-index: 60;
+  min-height: 62px;
+  background: color-mix(in oklab, var(--panel) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--border);
+  padding: 14px 18px;
+}
+.sectionbody { padding: 22px 18px 18px; }
+.content section, .content details { scroll-margin-top: 78px; }
+.badges { display:flex; gap:8px; flex-wrap:wrap; margin: 12px 0 20px; }
+.badge { background: var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:6px 10px; color:var(--muted); font-size:.85rem; }
+details {
+  border:1px solid var(--border); border-radius:18px; background: var(--panel-2); margin: 12px 0;
+  overflow:hidden;
+}
+summary {
+  list-style:none; cursor:pointer; padding: 14px 16px; font-weight:700;
+}
+summary::-webkit-details-marker { display:none; }
+.summaryrow { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.muted { color:var(--muted); }
+.inner { padding: 0 16px 14px; }
+.checklist { display:grid; gap:10px; }
+.item {
+  display:grid; grid-template-columns: 28px 1fr; align-items:start; gap:10px;
+  padding:10px 12px; border:1px solid var(--border); border-radius:14px; background: color-mix(in oklab, var(--panel) 65%, var(--panel-2));
+}
+input[type="checkbox"] {
+  width:18px; height:18px; margin-top:4px; accent-color: var(--accent);
+}
+.item.done { border-color: color-mix(in oklab, var(--good) 45%, var(--border)); }
+.note {
+  margin-top:16px; padding:12px 14px; border-left:4px solid var(--accent); background: var(--panel-2); border-radius: 12px;
+}
+.footer { color: var(--muted); font-size:.9rem; margin-top:22px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0 4px; }
+.small { font-size:.9rem; }
+.search {
+  width:min(360px, 100%); background:var(--panel); color:var(--text); border:1px solid var(--border);
+  border-radius:14px; padding:10px 12px;
+}
+.installbox {
+  margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--border); border-radius: 14px; color: var(--muted); background: var(--panel-3);
+}
+.codepill { display:inline-block; padding:2px 8px; border:1px solid var(--border); border-radius:999px; background:var(--panel-2); color:var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar" id="topbar">
+      <div>
+        <h1>A320 SOP Study Pack</h1>
+        <div class="sub">Clean study and sim reference with checklist tabs, collapsible sections, saved checkboxes, and responsive layout for PC or iPad. Built as a study aid, not an approved operational manual.</div>
+      </div>
+      <div class="controls">
+        <input id="search" class="search" placeholder="Search items..." />
+        <button id="themeBtn" type="button">Toggle dark mode</button>
+        <button id="expandBtn" type="button">Expand all</button>
+        <button id="collapseBtn" type="button">Collapse all</button>
+        <button id="clearBtn" type="button">Clear checks</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <nav>
+      <div class="tablist" id="tablist"></div>
+      <div class="installbox small">
+        <strong>Installable version:</strong> this bundle includes a manifest and offline cache. To install it like an app, open it from a normal web address, then use <span class="codepill">Add to Home Screen</span> on iPad or <span class="codepill">Install app</span> in Edge/Chrome.
+      </div>
+    </nav>
+    <section class="content">
+      <div id="view"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const sections = [
+  {
+    id: "startup",
+    title: "1. Startup and Cockpit Preparation",
+    intro: "A fuller study/sim startup flow built from preliminary cockpit preparation, aircraft acceptance, before-walkaround, documents, cockpit setup, and departure readiness.",
+    groups: [
+      ["Documents and aircraft acceptance", [
+        "Review the technical log and confirm aircraft status, defects, deferred items, and maintenance sign-offs are acceptable for dispatch/study use.",
+        "Review MEL/CDL items and any OEB or company notes affecting the flight.",
+        "Confirm required documents are available: operational flight plan, weather/NOTAM package, load sheet, charts, QRH, normal checklist/SOP, and Ops Manual Part A and Part B.",
+        "Confirm navigation database and chart currency, including airport data relevant to the departure and alternate.",
+        "Check registration, engine type awareness, and any special aircraft configuration notes that affect setup or briefing.",
+        "Recall cleared or cancelled warnings if applicable and complete the aircraft acceptance logic before continuing."
+      ]],
+      ["Initial cockpit safety setup", [
+        "Parking brake set as appropriate for the stand condition; gear lever DOWN; engine masters 1 and 2 OFF; engine mode selector NORM.",
+        "Confirm thrust levers idle and speed brake retracted/disarmed.",
+        "Flap lever agrees with actual flap position before hydraulic power is applied.",
+        "Wipers OFF, landing gear panel normal, and obvious switch misconfigurations corrected.",
+        "If brake temperatures are high after arrival or turn, be deliberate with parking-brake strategy and brake checks."
+      ]],
+      ["Electrical power-up and basic energizing", [
+        "If the aircraft has been unpowered for an extended period, check battery voltage before a full power-up.",
+        "Batteries to AUTO as appropriate, then connect external power if available and acceptable.",
+        "If external power is unavailable or unsuitable, plan APU start early enough for cockpit preparation and air conditioning needs.",
+        "Power the display units, FMGS interfaces, radios, and cockpit lighting needed for setup.",
+        "Set RMP/ACP basics so communication checks can be completed without hunting through the cockpit later."
+      ]],
+      ["APU and pneumatic setup", [
+        "Complete the APU fire test in accordance with normal setup logic.",
+        "Select APU MASTER ON, wait the normal moment, then select APU START.",
+        "Monitor the APU start and verify AVAIL before relying on it for electrical or bleed supply.",
+        "Use APU bleed only when appropriate for the phase and ground setup, avoiding conflicts with external conditioned air if still connected.",
+        "Confirm the intended electrical source is the one actually powering the aircraft after the APU becomes available."
+      ]],
+      ["IRS / FMGS / nav setup", [
+        "Set all IR selectors to NAV and start alignment as early as practical.",
+        "Confirm aircraft position carefully using airport charts, stand number, GPS/reference position, and independent sanity checks.",
+        "Check that each IRS position is reasonably aligned with the FMGS position monitor.",
+        "Load or review the route, runway, SID, constraints, alternate, and destination logic.",
+        "Have EO SID strategy available as part of the departure setup, whether in notes, charts, or SEC F-PLN logic.",
+        "Verify key RAD NAV or tuning backup items if the departure or airport environment makes that worthwhile."
+      ]],
+      ["ECAM / system scan before walkaround", [
+        "ENG page: check oil quantity is adequate for the flight.",
+        "Use the practical study rule: more than 9.5 qt, plus roughly 0.5 qt per planned flight hour as a planning cross-check.",
+        "HYD page: verify reservoir quantities and that there is no obvious abnormal indication before continuing.",
+        "DOOR/OXY page: oxygen pressure acceptable and doors/cargo indications sensible for a parked aircraft.",
+        "STS page: confirm inoperative systems are compatible with MEL/CDL understanding.",
+        "CAB PRESS page: landing elevation and mode logic look normal for a ground airplane in AUTO.",
+        "FUEL page: quantity is plausible relative to dispatch figures or fueling expectations."
+      ]],
+      ["Flight controls, brakes, and ground condition", [
+        "Verify flaps agree with flap handle position.",
+        "Verify speed brake is retracted and disarmed.",
+        "Check brake accumulator pressure is in the green and general brake pressure indication is normal.",
+        "If an alternate brake check is required, do it only in the correct sequence and only with the airplane properly secured/chocked.",
+        "If any flight control surface indication disagrees with the related control position, stop and involve maintenance or resolve the discrepancy before hydraulic power is applied."
+      ]],
+      ["Standing cockpit and equipment checks", [
+        "Confirm emergency equipment is present as required: life jackets, smoke hoods, gloves, fire extinguisher, crash axe, oxygen masks, escape ropes, and any other operator-specific onboard equipment.",
+        "Check relevant circuit-breaker panels only as required; avoid random CB manipulation.",
+        "Confirm gear pins and covers are onboard and stowed correctly if applicable.",
+        "Confirm cockpit cleanliness, headset availability, flashlight availability, and physical items needed for the departure briefing or checklists."
+      ]],
+      ["Preliminary takeoff setup before the final numbers", [
+        "Review airfield data and initial takeoff assumptions early: likely runway, contamination considerations, flap strategy, anti-ice expectations, and packs plan.",
+        "Compare preliminary takeoff options if relevant, such as optimized configuration versus another company-approved configuration.",
+        "Prepare charts for taxi, SID, and engine-out considerations before the workload rises later.",
+        "Have threat items in mind already: terrain, weather on departure path, MEL impacts, special airport procedures, and runway changes."
+      ]],
+      ["Transition into push/start readiness", [
+        "Cross-check fuel against plan and confirm the airplane is moving from cockpit prep into departure execution.",
+        "Review or load provisional takeoff data, then expect a final cross-check after the load sheet/final figures are in.",
+        "Make sure seats, tiller, pedals, and side-stick working positions are set before pushback.",
+        "By the end of startup/cockpit preparation, the airplane should be accepted, energized, aligned, scanned on ECAM, documented, and ready to move into the final before-push flow."
+      ]]
+    ]
+  },
+  {
+    id: "pushstarttaxi",
+    title: "2. Pushback, Start, Taxi, and Change Items",
+    intro: "Before-push, engine start, and taxi flow with a stronger focus on change management and runway/SID revisions.",
+    groups: [
+      ["Before push and start", [
+        "Adjust seat position and confirm both pilots are physically set for taxi and departure.",
+        "Cross-check fuel on ECAM against the operational plan and the latest load/fueling figures.",
+        "Review load sheet revision status and verify the weight logic makes sense before accepting final numbers.",
+        "Recompute final takeoff performance and update/recheck FMS takeoff entries.",
+        "Cross-check Green Dot and any obvious mismatch between performance source and FMGS.",
+        "PF checks PERF TO page; PM cross-checks F-PLN, runway, SID, and key constraints.",
+        "Time the disconnect of external power or conditioned air so you are not rushed at brake release.",
+        "Brief pushback threats, start sequence, taxi expectations, and any abnormal considerations."
+      ]],
+      ["Engine start monitoring", [
+        "Complete push and start items before brake release and before the tug sequence gets busy.",
+        "During each engine start, monitor N2 rise, fuel introduction, EGT response, stabilization, and abnormal ECAM messages.",
+        "Confirm the airplane is configured correctly after each start rather than waiting until taxi begins.",
+        "Watch for nose-wheel steering disconnect status and ensure restoration is positively confirmed after pushback."
+      ]],
+      ["After start / taxi setup", [
+        "Complete flight control check, brake check, and steering confidence check before entering active taxi flow.",
+        "Configure lights, anti-ice, and brake fans as appropriate.",
+        "Use the taxi phase to verify departure routing, runway changes, threat review, and airport hot spots.",
+        "Keep the departure briefing alive: if something meaningful changes, update it instead of treating it as frozen."
+      ]],
+      ["Departure change checklist", [
+        "If runway, SID, weather, contamination, or performance changes, recompute on both sides.",
+        "Revise runway, SID, takeoff data, flap/configuration, and any altitude/constraint entries.",
+        "Re-compare Green Dot and make sure both pilots are looking at the same departure picture.",
+        "Re-brief the departure, including the EO SID, before continuing to the runway."
+      ]]
+    ]
+  },
+  {
+    id: "takeoff",
+    title: "3. Takeoff Setup, Roll, and Rejected Takeoff",
+    intro: "Takeoff setup, takeoff roll priorities, rejected takeoff logic, and a compact engine-failure-after-V1 memory aid.",
+    groups: [
+      ["Before takeoff / line-up", [
+        "Check brake-fan status and brake temperature limits before entering the runway.",
+        "Obtain line-up clearance and set TCAS mode as required for departure.",
+        "Confirm takeoff runway and verify the approach path is clear, visually and with traffic awareness support.",
+        "Set strobe ON, configure packs/anti-ice as required, stow sliding table, and advise cabin crew.",
+        "Run a short line-up check: runway, performance assumptions, TCAS, packs, anti-ice, and cabin ready items."
+      ]],
+      ["Takeoff roll focus", [
+        "Verify takeoff clearance, weather on the departure path, nearby terrain, and a final fuel sense check before thrust application.",
+        "Apply the standard thrust sequence and monitor N1/EPR logic, spool-up symmetry, and runway tracking.",
+        "PM prioritizes airspeed alive, thrust set, 100 knots cross-check, and FMA/engine monitoring.",
+        "Any major deviation in directional control, engine behavior, or warning environment gets immediate attention."
+      ]],
+      ["Abort / rejected takeoff rules", [
+        "Below 100 kt: reject for ECAM warnings/cautions, system failures, abnormal acceleration, tire or directional problems, unusual noises, or anything judged unsafe.",
+        "At or above 100 kt: reject only for engine failure, engine fire, predictive/reactive windshear, unsafe-to-fly condition, or a clear aircraft configuration/structural problem that makes continued flight unsafe.",
+        "A tire issue close to V1 is usually a continue item unless it creates major secondary damage, loss of control, or another unsafe-to-fly condition.",
+        "High EGT by itself or nose-wheel vibration alone is not normally an automatic high-speed reject trigger."
+      ]],
+      ["Rejected takeoff memory aid", [
+        "Maximum appropriate braking, reverse as required, maintain centerline, monitor deceleration, communicate clearly, and stop straight.",
+        "Once stopped, stabilize the aircraft first, then evaluate ECAM, fire indications, evacuation need, and runway occupancy risk.",
+        "Do not rush into secondary tasks until the aircraft is under control and the immediate threat is understood."
+      ]],
+      ["After V1 / engine failure memory aid", [
+        "After V1, continue the takeoff.",
+        "Before 400 ft AGL: no procedural deviation other than essential actions such as silencing aural warnings if needed and selecting gear up.",
+        "At 400 ft AGL: begin the commanded ECAM actions and follow the briefed strategy.",
+        "If the engine is secured, level off/accelerate/clean up at the correct altitude, then set MCT at Green Dot in open climb as appropriate.",
+        "If the engine is not yet secured, keep climbing until the secure/shutdown logic is complete while respecting the engine-out acceleration strategy.",
+        "Then follow the EO SID, ATC vectors, or turnback plan exactly as briefed for the airport and threat environment."
+      ]]
+    ]
+  },
+  {
+    id: "flightplanning",
+    title: "4. Flight Planning and Departure Briefing",
+    intro: "Planning checklist and departure briefing items, including the engine-out SID as an explicit briefing item.",
+    groups: [
+      ["Required planning material", [
+        "Flight plan, weather, NOTAMs, charts, load sheet, technical log, MEL/CDL, QRH, and Ops Manual Part A+B available.",
+        "Confirm nav database and app/chart data validity before committing to the flight."
+      ]],
+      ["Weights, fuel, and performance", [
+        "Block fuel agrees with FOB/EWD.",
+        "TOW, ZFW/LW, and extra fuel/time make sense.",
+        "Takeoff runway, configuration, FLEX/TOGA, V1/VR/V2, transition altitude, and thrust-reduction/acceleration altitude entered and cross-checked.",
+        "Cross-check Green Dot logic between the performance tool and FMGS.",
+        "If the actual ZFW significantly exceeds the estimate, treat it as a hard recheck item and redo the affected planning/performance logic."
+      ]],
+      ["Departure briefing items", [
+        "Aircraft/FMS status: engine type, database date, route, time-distance-fuel logic, and SEC F-PLN strategy.",
+        "Weather and NOTAMs affecting the departure.",
+        "Startup and taxi routing to the expected runway.",
+        "Runway length, width, stopway, surface condition, lighting, and packs/anti-ice plan.",
+        "Normal SID routing and constraints.",
+        "Engine Out SID routing and constraints.",
+        "Navigation frequencies / RAD NAV items and MSA.",
+        "Terrain, vicinity weather, failures, contingencies, dangerous goods concerns, and special memo items."
+      ]],
+      ["Short briefing structure", [
+        "Runway and SID, performance setup, taxi route, key threats, contingency plan, and EO SID.",
+        "Make the go/no-go logic for the takeoff clear and who does what if the departure changes."
+      ]]
+    ]
+  },
+  {
+    id: "ecam",
+    title: "5. ECAM and Pilot Monitoring Reference",
+    intro: "PM-oriented ECAM reference: what to check, what page to look at, and what to verify by flight phase.",
+    groups: [
+      ["Before engine start", [
+        "ENG page: oil quantity adequate for the flight.",
+        "Use the practical study check: at least more than 9.5 qt, plus roughly 0.5 qt per flight hour.",
+        "HYD page: reservoir levels acceptable.",
+        "DOOR/OXY page: oxygen pressure acceptable and no obvious door issue.",
+        "STS page: INOP SYS compatible with MEL/CDL understanding.",
+        "Position Monitor: each IRS close to FMS position; use airport/SID/NAVAIDs as a sanity check.",
+        "Cabin pressure page: landing elevation logic in AUTO when appropriate."
+      ]],
+      ["Takeoff and climb monitoring", [
+        "During the roll, monitor airspeed, thrust indications, EGT, and FMA changes.",
+        "Back up the PF on callouts, trend recognition, and warning management.",
+        "After liftoff, confirm the cleanup path and maintain ECAM discipline rather than chasing non-urgent items."
+      ]],
+      ["Cruise and descent monitoring", [
+        "Review ECAM memo and selected SD pages during quieter periods of cruise.",
+        "Monitor fuel trend, destination changes, enroute alternates, wind entries, and navigation accuracy.",
+        "Before top of descent, review ECAM status and landing configuration assumptions."
+      ]],
+      ["Descent / approach PM tasks", [
+        "Prepare charts and cross-check landing performance.",
+        "Confirm APPR page entries: QNH, temperature, destination wind, minima, and landing configuration.",
+        "Review go-around thrust-reduction and acceleration altitude.",
+        "Set TCAS to BELOW when required in descent.",
+        "Make sure alternate runway / SEC F-PLN strategy is ready if the approach changes late."
+      ]],
+      ["Parking / shutdown PM tasks", [
+        "Monitor engine parameters during shutdown.",
+        "Check ECAM status after arrival.",
+        "Verify fuel quantity, IRS performance check, and any reportable issues.",
+        "Dim display units as needed and complete postflight paperwork/debrief items."
+      ]]
+    ]
+  },
+  {
+    id: "arrival",
+    title: "6. Descent, Arrival, Parking, and Securing",
+    intro: "Useful end-of-flight references based on descent preparation, arrival discussion, single-engine taxi at arrival, parking, and securing.",
+    groups: [
+      ["Descent preparation", [
+        "About 15 minutes before TOD, obtain destination and alternate weather and compare with the current plan.",
+        "Prepare charts, compute/cross-check landing performance, set autobrake as needed, and decide whether GPWS FLAP 3 logic is relevant.",
+        "Update F-PLN arrival/descent winds, RAD NAV, PROG, APPR data, fuel prediction, SEC F-PLN, and landing elevation."
+      ]],
+      ["Arrival briefing items", [
+        "Aircraft technical status and landing performance.",
+        "Destination/alternate weather, terminal information, NOTAMs, and extra holding fuel.",
+        "STAR routing, constraints, transition level, MSA, and radio-failure plan.",
+        "Approach nav frequencies, minima, obstacles, restricted/prohibited areas.",
+        "Go-around ATC and aircraft procedures.",
+        "Runway dimensions, surface, lighting, taxi routing, parking, terrain/weather avoidance, and special failures management."
+      ]],
+      ["After landing / single-engine taxi at arrival", [
+        "Respect engine cooling time before a single-engine taxi shutdown.",
+        "If doing single-engine taxi, start APU if required, switch anti-ice off as needed, shut down the selected engine, monitor parameters, and use the yellow electric pump as required."
+      ]],
+      ["Parking and shutdown", [
+        "At the gate: check accumulator pressure, set parking brake if appropriate, and verify brake pressure.",
+        "Use APU bleed or external power as available before engine shutdown.",
+        "Shut down both engines only after the required cooling time.",
+        "After spool-down, beacon OFF; set exterior lights, seat belts, fuel pumps, and other postflight items as required.",
+        "Advise cabin crew to disarm slides and cross-check.",
+        "Once chocks are confirmed, adjust parking-brake strategy based on brake temperature."
+      ]]
+    ]
+  }
+];
+
+const state = {
+  tab: localStorage.getItem('a320-tab') || sections[0].id,
+  theme: localStorage.getItem('a320-theme') || 'dark',
+  checks: JSON.parse(localStorage.getItem('a320-checks') || '{}'),
+  search: ''
+};
+
+document.body.classList.toggle('light', state.theme === 'light');
+
+function updateTopbarHeight() {
+  const h = document.getElementById('topbar').offsetHeight + 16;
+  document.documentElement.style.setProperty('--topbar-h', `${h}px`);
+}
+
+function save() {
+  localStorage.setItem('a320-tab', state.tab);
+  localStorage.setItem('a320-theme', state.theme);
+  localStorage.setItem('a320-checks', JSON.stringify(state.checks));
+}
+
+function renderTabs() {
+  const tablist = document.getElementById('tablist');
+  tablist.innerHTML = '';
+  sections.forEach(sec => {
+    const btn = document.createElement('button');
+    btn.className = 'tabbtn' + (state.tab === sec.id ? ' active' : '');
+    btn.textContent = sec.title;
+    btn.onclick = () => { state.tab = sec.id; save(); render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    tablist.appendChild(btn);
+  });
+}
+
+function renderView() {
+  const sec = sections.find(s => s.id === state.tab);
+  const view = document.getElementById('view');
+  const badges = `<div class="badges">
+      <span class="badge">${sec.groups.length} subsections</span>
+      <span class="badge">Collapsible</span>
+      <span class="badge">Checkbox progress saved locally</span>
+    </div>`;
+  let html = `<div class="sectionhead"><h2 style="margin:0; font-size:1.35rem;">${sec.title}</h2><p class="muted" style="margin:.35rem 0 0;">${sec.intro}</p></div><div class="sectionbody">${badges}<div class="tools small"><span class="muted">Tip: use search at the top to filter items in the current section.</span></div>`;
+  sec.groups.forEach((group, gi) => {
+    const [name, items] = group;
+    const filtered = items.filter(item => item.toLowerCase().includes(state.search.toLowerCase()) || name.toLowerCase().includes(state.search.toLowerCase()) || !state.search);
+    if (!filtered.length) return;
+    html += `<details open><summary><div class="summaryrow"><span>${name}</span><span class="muted small">${filtered.length} items</span></div></summary><div class="inner"><div class="checklist">`;
+    filtered.forEach((item, ii) => {
+      const key = `${sec.id}-${gi}-${ii}`;
+      const checked = !!state.checks[key];
+      html += `<label class="item ${checked ? 'done' : ''}"><input type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}><span>${item}</span></label>`;
+    });
+    html += `</div></div></details>`;
+  });
+  html += `<div class="note"><strong>Use case:</strong> best for procedure study, sim setup, and briefing discipline. Always follow your own operator/manuals if you are using these ideas outside sim study.</div>`;
+  html += `<div class="footer">Local browser storage keeps your theme and checklist progress on this device.</div></div>`;
+  view.innerHTML = html;
+  view.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      state.checks[e.target.dataset.key] = e.target.checked;
+      save();
+      e.target.closest('.item').classList.toggle('done', e.target.checked);
+    });
+  });
+}
+
+function render() {
+  renderTabs();
+  renderView();
+  updateTopbarHeight();
+}
+
+document.getElementById('themeBtn').onclick = () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.body.classList.toggle('light', state.theme === 'light');
+  save();
+};
+document.getElementById('expandBtn').onclick = () => document.querySelectorAll('details').forEach(d => d.open = true);
+document.getElementById('collapseBtn').onclick = () => document.querySelectorAll('details').forEach(d => d.open = false);
+document.getElementById('clearBtn').onclick = () => {
+  if (!confirm('Clear all saved checkmarks on this device?')) return;
+  state.checks = {};
+  save();
+  render();
+};
+document.getElementById('search').addEventListener('input', (e) => {
+  state.search = e.target.value.trim();
+  renderView();
+});
+
+window.addEventListener('resize', updateTopbarHeight);
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
